@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grid">
+        <h2>Login Page</h2>
+        <div class="usname">
+            <h3>Username:</h3>
+            <input type="text" id="username" placeholder="Enter your username">
+        </div>
+        <div class="pass">
+            <h3>Password:</h3>
+            <input type="password" id="psw" placeholder="Password">
+        </div>
+        <button id="btn">Login</button>
+        <h3 id="mess"></h3>
+        <script>
+            const button = document.getElementById('btn');
+            button.addEventListener('click', () =>{
+                const username = (document.getElementById('username').value);
+                const password = (document.getElementById('psw').value);
+                        let message = '';
+                    if (!(username === 'Gutema2011@gmail.com')){
+                        message = 'Username is incorrect';
+                    } else if(!username.includes('@')){
+                        message = 'Username must contain @';
+                    } else if(!(password === 'Gutema123')){
+                        message = 'Password is incorrect';
+                    } else if (password.length < 8){
+                        message = 'The password length must be at least 8 string'
+                    }else{
+                        message = 'Login Successful';
+                    }
+                    document.getElementById('mess').textContent = message;
+            });
+        </script>
+        </div>
+</body>
+</html>
